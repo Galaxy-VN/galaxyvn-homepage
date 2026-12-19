@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import Image from 'next/image'
 import {
     Link,
     Container,
@@ -20,10 +21,9 @@ import { GridItem } from '../components/grid-item'
 import { IoLogoTwitter, IoLogoInstagram, IoLogoGithub, IoLogoFacebook } from 'react-icons/io5'
 import thumbYouTube from '../public/images/links/youtube.jpg'
 import thumbNijigen from '../public/images/works/nijigen.jpg'
-import Image from 'next/image'
 
 const ProfileImage = chakra(Image, {
-    shouldForwardProp: prop => ['width', 'height', 'style', 'sizes', 'src', 'alt'].includes(prop)
+    shouldForwardProp: (prop: string) => ['width', 'height', 'style', 'sizes', 'src', 'alt'].includes(prop)
 })
 
 const Home = () => (
@@ -66,9 +66,8 @@ const Home = () => (
                         <ProfileImage
                             src="/images/profile.png"
                             alt="Profile image"
-                            borderRadius="full"
-                            width="0"
-                            height="0"
+                            width={100}
+                            height={100}
                             sizes="100vw"
                             style={{ width: '100%', height: '100%' }}
                         />
@@ -84,15 +83,15 @@ const Home = () => (
                     developer. Feel free to check out my work that is motivation of 
                     me.
                 </Paragraph>
-                <Box align="center" my={4}>
-                        <NextLink href="/works">
-                            <Button
-                                rightIcon={<ChevronRightIcon />}
-                                colorScheme="teal"
-                            >
-                                My Stupid Portfolio
-                            </Button>
-                        </NextLink>
+                <Box textAlign="center" my={4}>
+                        <Button
+                            as={NextLink}
+                            href="/works"
+                            rightIcon={<ChevronRightIcon />}
+                            colorScheme="teal"
+                        >
+                            My Stupid Portfolio
+                        </Button>
                     </Box>
             </Section>
             <Section delay={0.2}>

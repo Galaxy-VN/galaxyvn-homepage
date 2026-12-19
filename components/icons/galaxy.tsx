@@ -1,4 +1,6 @@
-const GalaxyIcon = props => {
+import type { SVGProps } from 'react'
+
+const GalaxyIcon = (props: SVGProps<SVGSVGElement>) => {
     return (
       <svg
         width={20}

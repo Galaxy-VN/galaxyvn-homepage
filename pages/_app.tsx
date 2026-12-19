@@ -2,12 +2,17 @@ import Layout from '../components/layouts/main'
 import Fonts from '../components/fonts'
 import { AnimatePresence } from 'framer-motion'
 import Chakra from '../components/chakra'
+import type { AppProps } from 'next/app'
 
 if (typeof window !== 'undefined') {
   window.history.scrollRestoration = 'manual'
 }
 
-function Website({ Component, pageProps, router }) {
+type PageProps = {
+  cookies?: string
+}
+
+function Website({ Component, pageProps, router }: AppProps<PageProps>) {
   return (
     <Chakra cookies={pageProps.cookies}>
       <Fonts />

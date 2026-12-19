@@ -1,14 +1,20 @@
-import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { motion, type Variants } from 'framer-motion'
 import Head from 'next/head'
 import { GridItemStyle } from '../grid-item'
 
-const variants = {
+const variants: Variants = {
   hidden: { opacity: 0, x: 0, y: 20 },
   enter: { opacity: 1, x: 0, y: 0 },
   exit: { opacity: 0, x: -0, y: 20 }
 }
 
-const Layout = ({ children, title }) => {
+type LayoutProps = {
+  children: ReactNode
+  title?: string
+}
+
+const Layout = ({ children, title }: LayoutProps) => {
   const t = `GalaxyVN - ${title}`
   return (
     <motion.article
@@ -16,7 +22,7 @@ const Layout = ({ children, title }) => {
       animate="enter"
       exit="exit"
       variants={variants}
-      transition={{ duration: 0.4, type: 'easeInOut' }}
+      transition={{ duration: 0.4, ease: 'easeInOut' }}
       style={{ position: 'relative' }}
     >
       <>

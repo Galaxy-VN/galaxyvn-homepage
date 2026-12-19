@@ -1,9 +1,20 @@
 import NextLink from 'next/link'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
+import type { ReactNode } from 'react'
 import { Box, Text, LinkBox, LinkOverlay } from '@chakra-ui/react'
 import { Global } from '@emotion/react'
 
-export const GridItem = ({ children = null, href, title, thumbnail }) => (
+type GridItemBaseProps = {
+  children?: ReactNode
+  title: string
+  thumbnail: StaticImageData
+}
+
+type GridItemProps = GridItemBaseProps & {
+  href: string
+}
+
+export const GridItem = ({ children = null, href, title, thumbnail }: GridItemProps) => (
   <Box w="100%" textAlign="center">
     <LinkBox cursor="pointer">
       <Image
@@ -21,8 +32,12 @@ export const GridItem = ({ children = null, href, title, thumbnail }) => (
   </Box>
 )
 
-export const WorkGridItem = ({ children, id, title, thumbnail }) => (
-  <Box w="100%" textAlign="center" role={"group"}>
+type GridItemWithIdProps = GridItemBaseProps & {
+  id: string
+}
+
+export const WorkGridItem = ({ children, id, title, thumbnail }: GridItemWithIdProps) => (
+  <Box w="100%" textAlign="center" role="group">
       <LinkBox cursor="pointer">
         <Image
           src={thumbnail}
@@ -40,9 +55,9 @@ export const WorkGridItem = ({ children, id, title, thumbnail }) => (
   </Box>
 )
 
-export const UseGridItem = ({ children, id, title, thumbnail }) => (
-    <Box w={"100%"} textAlign={"center"} role={"group"}>
-        <LinkBox cursor={"pointer"}>
+export const UseGridItem = ({ children, id, title, thumbnail }: GridItemWithIdProps) => (
+    <Box w="100%" textAlign="center" role="group">
+        <LinkBox cursor="pointer">
             <Image
                 src={thumbnail}
                 alt={title}

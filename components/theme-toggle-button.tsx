@@ -4,12 +4,15 @@ import { SunIcon, MoonIcon } from '@chakra-ui/icons'
 
 const ThemeToggleButton = () => {
     const { toggleColorMode } = useColorMode()
+    const colorMode = useColorModeValue('light', 'dark')
+    const colorScheme = useColorModeValue('purple', 'orange')
+    const icon = useColorModeValue(<MoonIcon />, <SunIcon />)
 
     return (
         <AnimatePresence mode="wait" initial={false}>
             <motion.div
                 style={{ display: 'inline-block' }}
-                key={useColorModeValue('light', 'dark')}
+                key={colorMode}
                 initial={{ y: -20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 20, opacity: 0 }}
@@ -17,10 +20,10 @@ const ThemeToggleButton = () => {
             >
                 <IconButton
                     aria-label="Toggle theme"
-                    colorScheme={useColorModeValue('purple', 'orange')}
-                    icon={useColorModeValue(<MoonIcon />, <SunIcon />)}
+                    colorScheme={colorScheme}
+                    icon={icon}
                     onClick={toggleColorMode}
-                ></IconButton>
+                />
             </motion.div>
         </AnimatePresence>
     )

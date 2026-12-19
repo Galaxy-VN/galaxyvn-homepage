@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+import type { Router } from 'next/router'
 import Head from 'next/head'
 import dynamic from 'next/dynamic'
 import NavBar from '../navbar'
@@ -10,7 +12,12 @@ const LazyVoxelBlock = dynamic(() => import('../voxel-block'), {
     loading: () => <VoxelBlockLoader />
 })
 
-const Main = ({children, router}) => {
+type MainProps = {
+    children: ReactNode
+    router: Router
+}
+
+const Main = ({children, router}: MainProps) => {
     return (
         <Box as="main" pb={8}>
             <Head>

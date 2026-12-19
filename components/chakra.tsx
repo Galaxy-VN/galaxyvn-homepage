@@ -3,9 +3,15 @@ import {
     cookieStorageManagerSSR,
     localStorageManager
   } from '@chakra-ui/react'
+  import type { GetServerSideProps } from 'next'
+  import type { PropsWithChildren } from 'react'
   import theme from '../lib/theme'
   
-  export default function Chakra({ cookies, children }) {
+  type ChakraProps = PropsWithChildren<{
+    cookies?: string
+  }>
+  
+  export default function Chakra({ cookies, children }: ChakraProps) {
     const colorModeManager =
       typeof cookies === 'string'
         ? cookieStorageManagerSSR(cookies)
@@ -18,7 +24,7 @@ import {
     )
   }
   
-  export async function getServerSideProps({ req }) {
+  export const getServerSideProps = (async ({ req }) => {
     // only the color-mode cookie crosses to the client, never the full Cookie header
     const cookies = (req.headers.cookie ?? '')
       .split(';')
@@ -30,4 +36,4 @@ import {
         cookies
       }
     }
-  }
+  }) satisfies GetServerSideProps<{ cookies: string }>

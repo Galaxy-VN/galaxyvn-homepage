@@ -1,5 +1,6 @@
 import Logo from './logo'
 import NextLink from 'next/link'
+import type { ReactNode } from 'react'
 import {
   Container,
   Box,
@@ -12,13 +13,21 @@ import {
   MenuList,
   MenuButton,
   IconButton,
-  useColorModeValue
+  useColorModeValue,
+  type BoxProps,
+  type LinkProps
 } from '@chakra-ui/react'
 import { HamburgerIcon } from '@chakra-ui/icons'
 import ThemeToggleButton from './theme-toggle-button'
 import { IoLogoGithub } from 'react-icons/io5'
 
-const LinkItem = ({ href, path, target, children, ...props }) => {
+type LinkItemProps = LinkProps & {
+  href: string
+  path: string
+  children: ReactNode
+}
+
+const LinkItem = ({ href, path, target, children, ...props }: LinkItemProps) => {
   const active = path === href
   const inactiveColor = useColorModeValue('gray200', 'whiteAlpha.900')
   return (
@@ -38,9 +47,7 @@ const LinkItem = ({ href, path, target, children, ...props }) => {
   )
 }
 
-const Navbar = props => {
-  const { path } = props
-
+const Navbar = ({ path, ...props }: BoxProps & { path: string }) => {
   return (
       <Box
           position="fixed"
@@ -55,12 +62,12 @@ const Navbar = props => {
             display="flex"
             p={2}
             maxW="container.md"
-            wrap="wrap"
-            align="center"
-            justify="space-between"
+            flexWrap="wrap"
+            alignItems="center"
+            justifyContent="space-between"
         >
           <Flex align="center" mr={5}>
-            <Heading as="h1" size="lg" letterSpacing={'tighter'}>
+            <Heading as="h1" size="lg" letterSpacing="tighter">
               <Logo />
             </Heading>
           </Flex>
@@ -97,7 +104,7 @@ const Navbar = props => {
             </LinkItem>
           </Stack>
 
-          <Box flex={1} align="right">
+          <Box flex={1} textAlign="right">
             <ThemeToggleButton />
 
             <Box ml={2} display={{ base: 'inline-block', md: 'none' }}>
@@ -112,7 +119,7 @@ const Navbar = props => {
                   <MenuItem as={NextLink} href="/">About</MenuItem>
                   <MenuItem as={NextLink} href="/works">Works</MenuItem>
                   <MenuItem as={NextLink} href="/posts">Posts</MenuItem>
-                  <MenuItem as={NextLink} href={"/uses"}>Uses</MenuItem>
+                  <MenuItem as={NextLink} href="/uses">Uses</MenuItem>
                   <MenuItem
                       as={Link}
                       href="https://github.com/galaxy-vn"

@@ -11,10 +11,6 @@ const LogoBox = styled.span`
     height: 30px;
     line-height: 20px;
     padding: 10px;
-
-    &:hover img {
-        transfrom: rotate(20deg);
-    }
 `
 
 const Logo = () => {
@@ -24,7 +20,7 @@ const Logo = () => {
                     <GiGalaxy/>
                     <Text 
                         color={useColorModeValue('gray.800', 'whiteAlpha.900')}
-                        fontFamily='M PLUS Rounded 1c", sans-serif'
+                        fontFamily="'M PLUS Rounded 1c', sans-serif"
                         fontWeight="bold"
                         ml={3}
                     >
